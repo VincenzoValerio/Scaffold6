@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function App() {
+export default function App() {
 
 	function addTodo() {
 		const nuovoOggettoTodo = {
@@ -39,7 +39,7 @@ function App() {
 	const [titolo, setTitolo] = useState('titolone');
 	const [descrizione, setDescrizione] = useState('lunga descrizione');
 	const [isImportante, setIsImportante] = useState(true);
-	const [categoria, setCategoria] = useState('lavoro');
+	const [categoria, setCategoria] = useState('');
 
 	return (
 		<>
@@ -103,5 +103,3 @@ function App() {
 		</>
 	)
 }
-
-export default App
