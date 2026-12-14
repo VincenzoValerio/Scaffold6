@@ -53,11 +53,11 @@ export default function App() {
 			{/* Visualizzo lista */}
 			<div id="todo-list">
 				<h2>ToDo List</h2>
-				<ul>
-					{todoList.map((todoItem, i) =>
-						<li key={i}>{todoItem.titolo} - {todoItem.categoria}</li>
-					)}
-				</ul>
+
+				{todoList.length
+					? <ul>{todoList.map((todoItem, i) => <li key={i}>{todoItem.titolo} - {todoItem.categoria}</li>)}</ul>
+					: <p>La lista al momento è vuota</p>
+				}
 			</div>
 
 			{/* Inserimento nuovo item */}
@@ -65,17 +65,17 @@ export default function App() {
 
 				{/* Form inserimento */}
 				<div id="todo-insert-form">
-					<label class="vertical">
+					<label className="vertical">
 						<span>Titolo</span>
 						<input value={titolo} onChange={updateTitolo} type="text" placeholder="nuovo todo" />
 					</label>
 
-					<label class="vertical">
+					<label className="vertical">
 						<span>Descrizione</span>
 						<textarea value={descrizione} onChange={updateDescrizione} placeholder="Descrizione ToDo" />
 					</label>
 
-					<label class="vertical">
+					<label className="vertical">
 						<span>Categoria</span>
 						<select value={categoria} onChange={updateCategoria}>
 							<option value="" disabled>Seleziona una categoria</option>
@@ -85,7 +85,7 @@ export default function App() {
 						</select>
 					</label>
 
-					<label class="horizontal">
+					<label className="horizontal">
 						<input type="checkbox" checked={isImportante} onChange={updateIsImportante} />
 						<span>Importante</span>
 					</label>
