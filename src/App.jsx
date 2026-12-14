@@ -15,31 +15,37 @@ export default function App() {
 			nuovoOggettoTodo
 		];
 
-		setTodoList(nuovaLista);
+		setTodoList(nuovaLista)
+
+		setTitolo("")
+		setDescrizione("")
+		setIsImportante(false)
+		setCategoria("")
+
 	}
 
 	function updateTitolo(event) {
-		setTitolo(event.target.value);
+		setTitolo(event.target.value)
 	}
 
 	function updateDescrizione(event) {
-		setDescrizione(event.target.value);
+		setDescrizione(event.target.value)
 	}
 
 	function updateIsImportante(event) {
-		setIsImportante(event.target.checked);
+		setIsImportante(event.target.checked)
 	}
 
 	function updateCategoria(event) {
-		setCategoria(event.target.value);
+		setCategoria(event.target.value)
 	}
 
-	const [todoList, setTodoList] = useState([]);
+	const [todoList, setTodoList] = useState([])
 
-	const [titolo, setTitolo] = useState('titolone');
-	const [descrizione, setDescrizione] = useState('lunga descrizione');
-	const [isImportante, setIsImportante] = useState(true);
-	const [categoria, setCategoria] = useState('');
+	const [titolo, setTitolo] = useState('')
+	const [descrizione, setDescrizione] = useState('')
+	const [isImportante, setIsImportante] = useState(false)
+	const [categoria, setCategoria] = useState('')
 
 	return (
 		<>
@@ -66,7 +72,7 @@ export default function App() {
 
 					<label class="vertical">
 						<span>Descrizione</span>
-						<textarea value={descrizione} onChange={updateDescrizione} />
+						<textarea value={descrizione} onChange={updateDescrizione} placeholder="Descrizione ToDo" />
 					</label>
 
 					<label class="vertical">
